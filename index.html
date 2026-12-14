@@ -162,6 +162,9 @@
       min-height: 300px; display: flex; align-items: center; justify-content: center;
     }
 
+    .featured-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+    .featured-img > .badge-wip { z-index: 1; }
+
     /* status badges */
     .badge-wip {
       position: absolute; top: 8px; right: 9px;
@@ -191,6 +194,8 @@
       font: 500 11px 'IBM Plex Mono', monospace; color: #46443d;
     }
     .card-num { position: absolute; top: 9px; left: 10px; font-size: 9px; }
+    .proj-card-img > img { width: 100%; height: 100%; object-fit: contain; background: white; }
+    .proj-card-img > .card-num { background: #f4f3ec; padding: 3px 5px; }
     .proj-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
     .card-tags-line { font: 500 10px 'IBM Plex Mono', monospace; color: #2a52cc; margin-bottom: 9px; }
     .card-title { margin: 0 0 7px; font-size: 17px; font-weight: 600; }
@@ -286,6 +291,9 @@
       background: repeating-linear-gradient(45deg, #e9e7dd 0 13px, #f1efe6 13px 26px);
       aspect-ratio: 16/7; display: flex; align-items: center; justify-content: center;
     }
+    .modal-img > img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; background: #f4f3ec; }
+    .modal-img > img[hidden] { display: none; }
+    .modal-img > .badge-wip, .modal-img > .badge-complete { z-index: 1; }
     .modal-body { padding: 30px 32px 36px; }
     .modal-title { margin: 0 0 8px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
     .modal-period { font: 500 11px 'IBM Plex Mono', monospace; color: #46443d; margin-bottom: 18px; }
@@ -538,8 +546,8 @@
         <div class="featured-more">LEARN MORE &rarr;</div>
       </div>
       <div class="featured-img">
+        <img src="assets/drone-prototype.webp" alt="Green quadcopter frame under construction on a workbench" loading="lazy">
         <div class="badge-wip lg"><span class="badge-wip-dot"></span>IN PROGRESS</div>
-        <div class="ph-chip">[ quadcopter photo ]</div>
       </div>
     </div>
 
@@ -647,6 +655,7 @@
       <button class="modal-close" id="modal-close" aria-label="Close">&#10005;</button>
     </div>
     <div class="modal-img" id="modal-img">
+      <img id="modal-photo" alt="" hidden>
       <div id="modal-status-badge"></div>
       <div class="ph-chip" id="modal-ph"></div>
     </div>
@@ -679,14 +688,14 @@
     /* featured */
     { featured:true, card:true, num:'PROJ.01', cat:'School', catLabel:'School / Engineering Project',
       title:'Autonomous GPS-Denied Quadcopter', status:'wip', period:'Fall 2024 – Present',
-      ph:'[ quadcopter photo ]', tagList:['Portenta H7','SpeedyBee F405','UWB','POMCP','FreeRTOS'],
+      ph:'[ quadcopter photo ]', image:'assets/drone-prototype.webp', imageAlt:'Green quadcopter frame under construction on a workbench', tagList:['Portenta H7','SpeedyBee F405','UWB','POMCP','FreeRTOS'],
       blurb:'A drone designed to fly without GPS, avoid obstacles and land on target pads — Portenta H7, SpeedyBee F405, UWB, range sensors and a PS5 manual override.',
       detail:'A drone built to fly without GPS: it avoids obstacles and lands on target pads using a Portenta H7 paired with a SpeedyBee F405 flight controller, UWB ranging and a suite of range sensors, with a PS5 controller for manual override. A POMCP planner handles pathfinding and FreeRTOS manages tasks across cores. Ongoing — currently refining the navigation stack and sensor fusion.' },
 
     /* showcase cards */
     { card:true, num:'PROJ.02', cat:'School', catLabel:'School / Senior Design',
       title:'Underwater Diver Stabilization', status:'done', period:'Fall 2025 – Spring 2026',
-      ph:'[ RCM + dive rig ]', tagList:['Senior Design','Rotor Current Meter','IMU','ArduSub / Pixhawk','Control'],
+      ph:'[ RCM + dive rig ]', image:'assets/rotor-current-meter.webp', imageAlt:'CAD cutaway illustration of the rotor current meter', tagList:['Senior Design','Rotor Current Meter','IMU','ArduSub / Pixhawk','Control'],
       blurb:'Wearable system that helps a diver hold position against current, buoyancy and unwanted rotation. I built the rotor current meter and its web UI.',
       detail:'A wearable underwater system meant to help a diver hold position against current, buoyancy changes and unwanted rotation. The team worked through thrusters, batteries, waterproofing, IMUs and ArduSub / Pixhawk / Raspberry Pi options plus the control logic. My biggest contribution was building the rotor current meter (the flow sensor) and its web UI — and I owned all of the wiring, electrical design and 3D printing.' },
     { card:true, num:'PROJ.03', cat:'Personal', catLabel:'Personal / Open-Source Software',
@@ -705,10 +714,10 @@
       blurb:'3D-printed three-wheeled robotic vehicle designed in CREO, with material and wheel geometry optimized to climb stairs and rough terrain.',
       detail:'A 3D-printed three-wheeled robotic vehicle designed in CREO Parametric, focused on climbing stairs and handling rough terrain. Material selection and wheel geometry were optimized so the vehicle could reliably ascend steps.' },
     { card:true, num:'PROJ.06', cat:'School', catLabel:'School / Design Project',
-      title:'Hands-Free Aluminum Strip Bender', status:'done', period:'School Project',
-      ph:'[ bending device ]', tagList:['Mechanical Design','Motor Sizing','DFM'],
-      blurb:'A single-unit, hands-free machine that bends a 12-inch aluminum strip to 90° — motor sizing, couplings, shafts and printed housings.',
-      detail:'A device designed to bend a 12-inch aluminum strip to 90 degrees as a single-unit, hands-free machine. The work covered motor sizing, couplings, shafts, 3D-printed housings and overall manufacturability.' },
+      title:'Aluminum Trim Bender', status:'done', period:'School Project',
+      ph:'[ bending fixture ]', image:'assets/aluminum-trim-bender.webp', imageAlt:'Aluminum trim bending fixture with interchangeable forming inserts on a workbench', tagList:['Mechanical Design','Arbor Press'],
+      blurb:'A fixture designed to bend aluminum trim using a manual arbor press.',
+      detail:'A fixture designed to bend aluminum trim using a manual arbor press.' },
     { card:true, num:'PROJ.07', cat:'Personal', catLabel:'Personal / Infrastructure',
       title:'Homelab', status:'wip', period:'Personal · In Progress',
       ph:'[ homelab rack ]', tagList:['Self-Hosted','Networking','Servers'],
@@ -721,7 +730,7 @@
       detail:'A working Python prototype developed during my second Delta Air Lines rotation to automate cross-system checks and data entry for manufacturing method releases across Excel, IDA, Epicor and Smartsheet.' },
     { card:true, num:'PROJ.09', cat:'School', catLabel:'School / Engineering Project',
       title:'Sun-Tracking Solar Panel', status:'done', period:'Summer 2023',
-      ph:'[ solar tracker ]', tagList:['Arduino','Stepper Motors','Photoresistors'],
+      ph:'[ solar tracker ]', image:'assets/solar-tracker-cad.png', imageAlt:'CAD render of the sun-tracking solar panel assembly', tagList:['CAD render','Arduino','Stepper Motors','Photoresistors'],
       blurb:'Dual-axis solar tracker with 180° tilt and rotation, using four photoresistors and an Arduino to follow the sun.',
       detail:'A dual-axis solar tracker using two gear-driven stepper motors for 180 degrees of tilt and rotation. Four photoresistors feed an Arduino that detects and continuously tracks the sun for maximum energy capture.' },
 
@@ -737,8 +746,7 @@
     { cat:'Personal', catLabel:PERSONAL, title:'ESP32 LED Controller', status:'done', period:'Personal', tagList:['ESP32','Web UI','IoT'], detail:'A WiFi-enabled LED controller built on an ESP32 with a custom browser UI for controlling LED patterns, colors and modes wirelessly.' },
     { cat:'Personal', catLabel:PERSONAL, title:'Resin Printing Mechanical Parts Workflow', status:'done', period:'Fabrication', tagList:['MSLA','GK3 Ultra','Tolerances'], detail:'A functional resin-printing workflow on the Uniformation GK3 Ultra — working through tolerances, wall thickness, ribs, waterproofing, curing and resin selection for mechanical parts.' },
     { cat:'Personal', catLabel:PERSONAL, title:'CAD Collaboration / Syncthing Workflow', status:'done', period:'Collaboration Setup', tagList:['Syncthing','Collaboration'], detail:'A setup for sharing CAD files, code and project folders across two computers with a friend. I evaluated GitHub but chose Syncthing for folder syncing.' },
-    { cat:'Personal', catLabel:PERSONAL, title:'Automated Plant Watering System', status:'done', period:'Electronics', tagList:['Moisture Sensing','Pump','MCU'], detail:'An automation project using moisture sensing, a pump/valve and microcontroller logic to water plants automatically.' },
-    { cat:'Personal', catLabel:PERSONAL, title:'Home Automation Project', status:'done', period:'Electronics', tagList:['IoT','Sensors','MCU'], detail:'A smart-home style electronics project involving sensors, microcontrollers and connected-device control.' },
+    { cat:'Personal', catLabel:PERSONAL, title:'Automated Plant Watering System', status:'wip', period:'Electronics', tagList:['Moisture Sensing','Pump','MCU'], detail:'An automation project using moisture sensing, a pump/valve and microcontroller logic to water plants automatically.' },
 
     /* index-only: Work */
     { cat:'Work', catLabel:WORK, title:'3D-Printed Production Tooling (Delta)', status:'done', period:'Delta Air Lines', tagList:['3D Printing','Tooling','Locators'], detail:'Designed and 3D-printed production tooling at Delta — aluminum trim guides, P-seal hole and cut locators, sheet-metal plates and more — plus shear testing on glue-bond strength.' },
@@ -746,7 +754,6 @@
     { cat:'Work', catLabel:WORK, title:'Sheet-Metal Scratch Reduction', status:'done', period:'Manufacturing', tagList:['Process','Tooling','Quality'], detail:'A process-improvement project aimed at reducing scratches on sheet-metal parts through changes to handling, tooling and workflow.' },
     { cat:'Work', catLabel:WORK, title:'Press-Brake Suction-Cup Handling', status:'done', period:'Manufacturing Automation', tagList:['Automation','Tooling'], detail:'A handling/tooling project using suction cups near a press brake for safer, easier and more repeatable part handling.' },
     { cat:'Work', catLabel:WORK, title:'Brazing Valve Heat-Shield', status:'done', period:'Manufacturing', tagList:['Process','Thermal'], detail:'A design/process project to protect valves from heat during brazing, improving reliability and preventing damage during manufacturing.' },
-    { cat:'Work', catLabel:WORK, title:'Arduino PLC / Automation Work', status:'done', period:'Automation', tagList:['PLC','Control','Arduino'], detail:'Automation work involving Arduino-style PLC logic and control systems tied to manufacturing and production.' },
     { cat:'Work', catLabel:WORK, title:'Bent-Tube Drilling Jig / Hole-Spacing Tool', status:'done', period:'CAD / Fabrication', tagList:['Fixture','CAD'], detail:'A fixture for accurately drilling holes into a bent tube using a straight tool, preserving correct hole spacing from the bent CAD model onto a straight drilling setup.' },
     { cat:'Work', catLabel:WORK, title:'TPU Suction-Cup 3D Printing', status:'done', period:'Fabrication Experiment', tagList:['TPU','FDM','Tooling'], detail:'A flexible 3D-printing experiment using TPU to create suction cups and suction-style tooling, connecting fabrication with manufacturing-tooling needs.' },
   ];
@@ -775,7 +782,7 @@
     var card = el('div', 'proj-card');
     card.innerHTML =
       '<div class="proj-card-img">' +
-        '<span>' + (p.ph || '[ ' + p.title + ' ]') + '</span>' +
+        (p.image ? '<img loading="lazy" src="' + p.image + '" alt="' + p.imageAlt + '">' : '<span>' + (p.ph || '[ ' + p.title + ' ]') + '</span>') +
         '<span class="card-num">' + p.num + '</span>' +
         statusBadge(p.status, false) +
       '</div>' +
@@ -834,6 +841,7 @@
   var overlay   = document.getElementById('modal-overlay');
   var modalCat  = document.getElementById('modal-cat');
   var modalPh   = document.getElementById('modal-ph');
+  var modalPhoto = document.getElementById('modal-photo');
   var modalStatus = document.getElementById('modal-status-badge');
   var modalTitle  = document.getElementById('modal-title');
   var modalPeriod = document.getElementById('modal-period');
@@ -846,6 +854,15 @@
     modalPeriod.textContent = p.period || '';
     modalDetail.textContent = p.detail || '';
     modalPh.textContent     = p.ph || '[ ' + p.title + ' ]';
+    modalPhoto.hidden = !p.image;
+    modalPh.hidden = !!p.image;
+    if (p.image) {
+      modalPhoto.src = p.image;
+      modalPhoto.alt = p.imageAlt || p.title;
+    } else {
+      modalPhoto.removeAttribute('src');
+      modalPhoto.alt = '';
+    }
     if (p.status === 'done') {
       modalStatus.className = 'badge-complete lg';
       modalStatus.innerHTML = '✓ COMPLETE';
